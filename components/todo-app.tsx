@@ -84,7 +84,7 @@ export function TodoApp() {
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border bg-card shadow-xs">
+        <ul className="flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-xs">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
