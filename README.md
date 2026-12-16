@@ -18,20 +18,37 @@
 
 ## 시작하기
 
+### 준비물
+
+- [Git](https://git-scm.com)
+- [Bun](https://bun.sh) 1.3.6 이상 — 패키지 매니저이자 스크립트 실행기입니다. `bun -v`로 설치 여부를 확인하세요.
+- [Node.js](https://nodejs.org) 20.9 이상 — Next.js 16이 요구합니다. `node -v`로 확인하세요.
+
+### 설치와 실행
+
 ```bash
+git clone https://github.com/jeehwanhwang/todo-tutorial.git
+cd todo-tutorial
 bun install
 bun dev
 ```
 
-개발 서버는 기본적으로 [http://localhost:3000](http://localhost:3000) 에서 열립니다.
+브라우저에서 [http://localhost:3000](http://localhost:3000) 을 열면 앱이 보입니다. 앱 사용법은 [http://localhost:3000/guide](http://localhost:3000/guide) 에서 볼 수 있습니다. 서버는 `Ctrl + C`로 끝냅니다.
 
-자주 쓰는 스크립트:
+3000번 포트가 이미 쓰이고 있다면 다른 포트로 실행하세요.
+
+```bash
+bun dev --port 3001
+```
+
+### 자주 쓰는 스크립트
 
 ```bash
 bun run build      # 프로덕션 빌드
-bun run start      # 빌드 결과 실행
+bun run start      # 빌드 결과 실행 (먼저 build 필요)
 bun run lint       # ESLint
 bun run typecheck  # tsc --noEmit
+bun run test       # Vitest 테스트 한 번 실행
 bun run format     # Prettier 포맷팅
 ```
 
