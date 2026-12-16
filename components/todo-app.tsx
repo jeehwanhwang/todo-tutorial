@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState, useSyncExternalStore } from "react"
-import { Trash2Icon } from "lucide-react"
+import { PencilIcon, Trash2Icon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Checkbox } from "@/components/ui/checkbox"
@@ -58,18 +58,15 @@ export function TodoApp() {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-xs text-muted-foreground">
-        {canSave
-          ? "할 일은 이 브라우저에 저장됩니다"
-          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
-      </p>
       <Input
         value={draft}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="할 일을 입력하고 Enter"
+        placeholder="예: 우유 사기… (Enter로 추가)"
         aria-label="새 할 일"
-        autoFocus
+        name="new-todo"
+        autoComplete="off"
+        className="h-11 text-base md:text-sm"
       />
       <Tabs value={filter} onValueChange={(v) => setFilter(v as Filter)}>
         <TabsList aria-label="필터">
@@ -81,13 +78,13 @@ export function TodoApp() {
         </TabsList>
       </Tabs>
       {visibleTodos.length === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="rounded-xl border border-dashed py-10 text-center text-sm text-muted-foreground">
           {todos.length === 0
             ? "할 일이 없습니다"
             : "해당하는 할 일이 없습니다"}
         </p>
       ) : (
-        <ul className="flex flex-col gap-1">
+        <ul className="flex flex-col divide-y divide-border overflow-hidden rounded-xl border bg-card shadow-xs">
           {visibleTodos.map((todo) => (
             <TodoItem
               key={todo.id}
@@ -99,8 +96,11 @@ export function TodoApp() {
           ))}
         </ul>
       )}
-      {completedCount > 0 && (
-        <div className="flex justify-end">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs text-muted-foreground tabular-nums">
+          남은 할 일 {todos.length - completedCount}개
+        </p>
+        {completedCount > 0 && (
           <Button
             variant="ghost"
             size="sm"
@@ -109,8 +109,13 @@ export function TodoApp() {
           >
             완료한 일 지우기 ({completedCount})
           </Button>
-        </div>
-      )}
+        )}
+      </div>
+      <p className="text-center text-xs text-muted-foreground">
+        {canSave
+          ? "할 일은 이 브라우저에 저장됩니다"
+          : "이 브라우저에서는 할 일이 저장되지 않습니다"}
+      </p>
     </div>
   )
 }
@@ -157,7 +162,7 @@ function TodoItem({
   }
 
   return (
-    <li className="group flex min-h-11 items-center gap-3 rounded-lg px-2 hover:bg-muted/50">
+    <li className="group flex min-h-12 items-center gap-3 px-3 transition-colors hover:bg-muted/50">
       <Checkbox
         checked={todo.completed}
         onCheckedChange={onToggle}
@@ -170,6 +175,8 @@ function TodoItem({
           onKeyDown={handleKeyDown}
           onBlur={commit}
           aria-label="할 일 수정"
+          name="edit-todo"
+          autoComplete="off"
           autoFocus
           className="h-8 flex-1"
         />
@@ -183,6 +190,17 @@ function TodoItem({
         >
           {todo.text}
         </span>
+      )}
+      {!editing && (
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          onClick={startEdit}
+          aria-label={`${todo.text} 수정`}
+          className="text-muted-foreground hover:text-foreground"
+        >
+          <PencilIcon />
+        </Button>
       )}
       <Button
         variant="ghost"
